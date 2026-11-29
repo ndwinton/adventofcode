@@ -1,6 +1,5 @@
 package aoc2021
 
-import io.kotest.core.Tuple3
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 

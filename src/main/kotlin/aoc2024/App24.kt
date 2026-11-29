@@ -3,7 +3,6 @@
  */
 package aoc2024
 
-import java.io.File
 import java.io.Reader
 
 fun main(args: Array<String>) {
@@ -79,8 +78,7 @@ fun runDay09() {
     println("Part 1: " + defragChecksum(inputAsText(9)))
 }
 
-fun inputForDay(dayNum: Int): Reader = File(String.format("inputs/2024/%02d.txt", dayNum))
-    .let { if (it.exists()) it.bufferedReader() else System.`in`.bufferedReader() }
+fun inputForDay(dayNum: Int): Reader = common.inputReader(2024, dayNum)
 
 fun inputLines(dayNum: Int): List<String> = inputForDay(dayNum).readLines()
 

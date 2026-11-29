@@ -4,7 +4,6 @@
 package aoc2023
 
 import aoc2021.Tuple3
-import java.io.File
 import java.io.Reader
 
 fun main(args: Array<String>) {
@@ -116,8 +115,7 @@ fun runDay16() {
     println("Part 2: " + maximumEnergized(inputLines(16)))
 }
 
-fun inputForDay(dayNum: Int): Reader = File(String.format("inputs/2023/%02d.txt", dayNum))
-    .let { if (it.exists()) it.bufferedReader() else System.`in`.bufferedReader() }
+fun inputForDay(dayNum: Int): Reader = common.inputReader(2023, dayNum)
 
 fun inputLines(dayNum: Int): List<String> = inputForDay(dayNum).readLines()
 

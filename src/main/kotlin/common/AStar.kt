@@ -1,6 +1,5 @@
 package common
 
-import aoc2021.GridNode
 import java.util.*
 import kotlin.math.abs
 

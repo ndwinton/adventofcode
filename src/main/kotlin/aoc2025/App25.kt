@@ -3,7 +3,6 @@
  */
 package aoc2025
 
-import java.io.File
 import java.io.Reader
 
 fun main(args: Array<String>) {
@@ -42,7 +41,7 @@ fun runDay01() {
 
 fun runDay02() {
     println("Part 1: " + sumOfInvalidIdsInRangeData(inputAsText(2)))
-    println("Part 1: " + sumOfInvalidIdsInRangeData(inputAsText(2), ID2_PATTERN))
+    println("Part 2: " + sumOfInvalidIdsInRangeData(inputAsText(2), ID2_PATTERN))
 }
 
 fun runDay03() {
@@ -84,8 +83,7 @@ fun runDay10() {
     println("Part 1: " + findTotalFewestPressesForInput(inputLines(10)))
 }
 
-fun inputForDay(dayNum: Int): Reader = File(String.format("inputs/2025/%02d.txt", dayNum))
-    .let { if (it.exists()) it.bufferedReader() else System.`in`.bufferedReader() }
+fun inputForDay(dayNum: Int): Reader = common.inputReader(2025, dayNum)
 
 fun inputLines(dayNum: Int): List<String> = inputForDay(dayNum).readLines()
 
