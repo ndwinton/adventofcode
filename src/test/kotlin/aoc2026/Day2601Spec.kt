@@ -33,4 +33,8 @@ class Day2601Spec : FunSpec({
     test("part 1 example") {
         Day2601.part1(example) shouldBe 186276
     }
+
+    test("part 2 example") {
+        Day2601.part1(example) shouldBe 193050
+    }
 })

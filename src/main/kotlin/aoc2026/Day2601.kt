@@ -17,5 +17,14 @@ object Day2601 : Day {
             .reduce { a, b -> a * b }
     }
 
-    // override fun part2(input: List<String>): Any? = TODO()
+    override fun part2(input: List<String>): Any? {
+        return input.map { it.toInt() }
+            .groupingBy { it }
+            .eachCount()
+            .toList()
+            .sortedByDescending { it.second }
+            .takeLast(3)
+            .map { it.first }
+            .reduce { a, b -> a * b }
+    }
 }
