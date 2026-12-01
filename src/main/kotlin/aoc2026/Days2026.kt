@@ -3,4 +3,4 @@ package aoc2026
 import common.Day
 
 /** Add each day's object here as you solve it, e.g. listOf(Day2601, Day2602). */
-val days2026: List<Day> = listOf()
+val days2026: List<Day> = listOf(Day2601)
