@@ -17,7 +17,10 @@ class Day2602Spec : FunSpec({
         Day2602.part1(listOf("vvvvvv")) shouldBe 35
     }
 
-    test("part 2 example") {
-        //Day2601.part2(example) shouldBe 193050
+    test("part 2 examples") {
+        Day2602.part2(listOf("rybryb")) shouldBe 32
+        Day2602.part2(listOf("vrvbvg")) shouldBe 33
+        Day2602.part2(listOf("groovyyoyo")) shouldBe 55
+        Day2602.part2(listOf("roygbvroygbvroygbv")) shouldBe 103
     }
 })
