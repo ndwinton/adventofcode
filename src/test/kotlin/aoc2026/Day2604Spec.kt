@@ -6,7 +6,7 @@ import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 
 class Day2604Spec : FunSpec({
-    val example = """
+    val example1 = """
         rgbrgbrgbr
         ?rv
         o??v???y
@@ -15,11 +15,28 @@ class Day2604Spec : FunSpec({
         ???
     """.trimIndent().exampleLines()
 
+    val example2 = """
+        rro??
+        ?g
+        ?g???
+        ??r?????
+        ??g?
+        ??
+        yy?v?o
+        ???v
+        b?g??
+        ?y??v?or
+        ????r?o
+        ??
+        ?????
+        ?r??v?r
+    """.trimIndent().exampleLines()
+
     test("part 1 example") {
-        Day2604.part1(example) shouldBe 16
+        Day2604.part1(example1) shouldBe 16
     }
 
     test("part 2 example") {
-        Day2604.part2(example) shouldBe 16
+        Day2604.part2(example2) shouldBe 16
     }
 })

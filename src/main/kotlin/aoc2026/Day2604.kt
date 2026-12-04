@@ -9,11 +9,11 @@ object Day2604 : Day {
     fun matches(candidate: String, target: String): Boolean {
         if (candidate.isEmpty()) return false
         val repeated = candidate.repeat(target.length).substring(0, target.length)
-        return repeated.zip(target).all { it.first == it.second || it.second == '?' }
+        return repeated.zip(target).all { it.first == it.second || it.first == '?' || it.second == '?' }
     }
 
     tailrec fun buildAndTest(candidates: List<String>, target: String): String {
-        println("current: $candidates, target: $target")
+        //println("current: $candidates, target: $target")
         if (candidates.isEmpty()) return ""
 
         val found = candidates.find { matches(it, target) }
@@ -31,5 +31,13 @@ object Day2604 : Day {
             .sumOf { it.length }
     }
 
-    override fun part2(input: List<String>): Any? = 0
+    // This relies on the overall target being sufficiently complex to avoid
+    // false positives, but good enough here!
+    fun findShortestPossibleSubstring(target: String): String =
+        target.mapIndexed { index, _ -> target.substring(0, index) }
+            .find { str -> matches(str, target) && !str.all { it == '?' } }!!
+            //.also { println(it) }!!
+
+    override fun part2(input: List<String>): Any? =
+        findShortestPossibleSubstring(input.joinToString("")).length
 }
