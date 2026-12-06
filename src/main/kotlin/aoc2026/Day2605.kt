@@ -39,5 +39,11 @@ object Day2605 : Day {
         return (singleValues + doubleValues + tripleValues).toSet().reduce { acc, i -> acc + i }
     }
 
-    // override fun part2(input: List<String>): Any? = TODO()
+    fun pressUntilExhausted(input: List<String>, seen: Set<String>): Int {
+        val next = seen.flatMap { input.map { button -> pressButton(it, button) } }.filter { it.length < 5 }.toSet()
+        if (next.size == seen.size) return seen.map { if (it.isEmpty()) 0 else it .toInt() }.sum()
+        return pressUntilExhausted(input, next)
+    }
+
+    override fun part2(input: List<String>): Any? = pressUntilExhausted(input[0].replace(Regex("""[\[\]]"""), "").split(" "), setOf("0"))
 }
