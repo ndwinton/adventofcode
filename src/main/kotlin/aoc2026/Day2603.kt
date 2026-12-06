@@ -42,7 +42,7 @@ object Day2603 : Day {
             val rowDiff = pair.b.row - pair.a.row
             val colDiff = pair.b.col - pair.a.col
 
-            return if (colDiff < 0 || rowDiff < 0) false
+            return if (colDiff <= 0) false
             else (locations.contains(Coord(pair.a.row + colDiff, pair.a.col - rowDiff)) &&
                     locations.contains(Coord(pair.b.row + colDiff, pair.b.col - rowDiff))).also {
                         if (it) println("found (${pair.a.row}, ${pair.a.col}) - (${pair.b.row}, ${pair.b.col}) - (${pair.a.row + colDiff}, ${pair.a.col - rowDiff}) - (${pair.b.row + colDiff}, ${pair.b.col - rowDiff})") }

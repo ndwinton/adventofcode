@@ -30,6 +30,16 @@ class Day2603Spec : FunSpec({
         ..#..
     """.exampleLines()
 
+    val example4 = """
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+    """.exampleLines()
+
     test("part 1 example 1") {
         Day2603.part1(example1) shouldBe 1
     }
@@ -42,11 +52,11 @@ class Day2603Spec : FunSpec({
         Day2603.part2(example1) shouldBe 5
     }
 
-    test("part 2 example 2") {
-        Day2603.part2(example2) shouldBe 196
-    }
-
     test("part 2 example 3") {
         Day2603.part2(example3) shouldBe 1
+    }
+
+    test("part 2 example 4") {
+        Day2603.part2(example4) shouldBe 196
     }
 })
